@@ -1,0 +1,7 @@
+{
+  "name": "Ghost trader",
+  "description": "Advanced candlestick pattern analyzer that uses your camera to scan trading charts and provide real-time AI-powered buy/sell signals and market strategy.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
