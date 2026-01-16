@@ -23,11 +23,9 @@ const AnalysisDisplay: React.FC<Props> = ({ result, onClose }) => {
       {/* HUD Header */}
       <div className="flex justify-between items-center mb-12">
         <div className="space-y-1">
-          <h2 className="text-4xl font-black italic tracking-tighter uppercase text-white glitch-text">Ghost Data</h2>
+          <h2 className="text-4xl font-black italic tracking-tighter uppercase text-white">Ghost Data</h2>
           <div className="flex items-center space-x-3 mt-2">
             <span className="text-[10px] font-black text-cyan-400 tracking-[0.4em] uppercase">{result.brokerDetected || "Neural Link Active"}</span>
-            <div className="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
-            <span className="text-[10px] font-black text-white/40 uppercase tracking-widest">Conf: {result.probability}%</span>
           </div>
         </div>
         <button onClick={onClose} className="w-16 h-16 glass-premium rounded-[2rem] flex items-center justify-center text-4xl text-white/30 border-white/5">&times;</button>
@@ -35,12 +33,17 @@ const AnalysisDisplay: React.FC<Props> = ({ result, onClose }) => {
 
       {/* Verdict Panel */}
       <div className={`rounded-[3.5rem] p-12 border ${ui.border} ${ui.bg} ${ui.glow} mb-10 text-center relative overflow-hidden`}>
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
         <span className="text-[10px] font-black uppercase tracking-[1em] text-white/20 mb-6 block">Neural Verdict</span>
         <div className={`text-[90px] font-black mb-6 tracking-tighter italic ${ui.color}`}>{result.signal}</div>
-        <div className="text-2xl font-black text-white/90 uppercase tracking-[0.4em] mono">
-           Target: <span className="underline decoration-[#00f2ff] underline-offset-8 decoration-2">{result.entryTime}</span>
+        <div className="text-xl font-black text-white/90 uppercase tracking-[0.4em] mono">
+           Timeframe: <span className="underline decoration-[#00f2ff] underline-offset-8 decoration-2">{result.bestTimeframe}</span>
         </div>
+      </div>
+
+      {/* Mentor Guidance (New Section) */}
+      <div className="bg-cyan-400/10 p-8 rounded-[2.5rem] border border-cyan-400/20 mb-10">
+        <span className="text-[10px] font-black text-cyan-400 uppercase tracking-[0.5em] block mb-4">🛡️ Mentoria de Assertividade</span>
+        <p className="text-white font-bold leading-relaxed italic text-lg">"{result.accuracyGuidance}"</p>
       </div>
 
       {/* Detailed Insights */}
@@ -53,39 +56,6 @@ const AnalysisDisplay: React.FC<Props> = ({ result, onClose }) => {
           <span className="text-[10px] font-black text-rose-400 uppercase tracking-widest block mb-4">Neural Instruction</span>
           <p className="text-sm font-black text-white leading-relaxed uppercase tracking-wide">{result.userAction}</p>
         </div>
-      </div>
-
-      <div className="space-y-8 pb-32">
-        <section className="glass-premium p-8 rounded-[2.5rem] border-white/5">
-          <h3 className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-6">Execution Strategy</h3>
-          <div className="space-y-6">
-             <div>
-                <span className="text-[9px] font-bold text-cyan-400 uppercase block mb-1">Dynamics</span>
-                <p className="text-sm text-white/70 italic">"{result.dynamics}"</p>
-             </div>
-             <div>
-                <span className="text-[9px] font-bold text-[#ff006e] uppercase block mb-1">Profit Path</span>
-                <p className="text-sm text-white/70 italic">"{result.profitPath}"</p>
-             </div>
-          </div>
-        </section>
-
-        <section className="glass-premium p-8 rounded-[2.5rem] border-white/5">
-          <h3 className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-6">Technical Configuration</h3>
-          <p className="text-sm font-bold text-white mb-4">{result.bankrollAdvice}</p>
-          <div className="flex flex-wrap gap-3">
-            {result.indicators?.map((ind, i) => (
-              <span key={i} className="px-5 py-2 bg-white/5 text-[10px] font-black rounded-xl border border-white/5 uppercase tracking-widest">{ind}</span>
-            ))}
-          </div>
-        </section>
-
-        {result.riskWarning && (
-          <section className="bg-rose-500/10 p-8 rounded-[2.5rem] border border-rose-500/20">
-            <span className="text-[10px] font-black text-rose-500 uppercase tracking-[0.5em] block mb-3">⚠️ Critical Alert</span>
-            <p className="text-white/80 text-xs font-bold leading-relaxed">{result.riskWarning}</p>
-          </section>
-        )}
       </div>
 
       {/* Exit Trigger */}

@@ -8,8 +8,10 @@ export enum MarketSignal {
 export enum RiskProfile {
   CONSERVATIVE = 'CONSERVADOR',
   MODERATE = 'MODERADO',
-  AGGRESSIVE = 'AGRESSIVO'
+  AGGRESSIVE = 'AGGRESSIVE'
 }
+
+export type OperationTimeframe = 'M1' | 'M5' | 'M15' | 'H1';
 
 export interface HistoryItem {
   id: string;
@@ -19,6 +21,12 @@ export interface HistoryItem {
   result?: 'WIN' | 'LOSS';
   probability: number;
   created_at?: string;
+}
+
+export interface TechnicalIndicator {
+  name: string;
+  value: string;
+  trend: 'UP' | 'DOWN' | 'NEUTRAL';
 }
 
 export interface AnalysisResult {
@@ -33,20 +41,17 @@ export interface AnalysisResult {
   profitPath: string;
   probability: number;
   strategy: string;
-  bestOps: string;
   indicators: string[];
-  riskWarning?: string;
-  bankrollAdvice?: string;
-  marketCondition?: 'TENDÊNCIA' | 'LATERAL' | 'CAÓTICO';
-  marketSentiment?: number; 
-  volatility?: number; 
-  signalStrength?: number;
+  detailedIndicators?: TechnicalIndicator[];
   marketHealth?: 'EXCELENTE' | 'ESTÁVEL' | 'PERIGOSO';
   noiseLevel?: 'BAIXO' | 'MÉDIO' | 'ALTO';
-}
-
-export interface MarketSession {
-  name: string;
-  isOpen: boolean;
-  color: string;
+  marketSentiment?: number; 
+  bankrollAdvice?: string;
+  riskWarning?: string;
+  accuracyGuidance: string; 
+  bestTimeframe: string;    
+  supportLevel: number;     
+  resistanceLevel: number;  
+  timingInstruction: string; 
+  narrative: string;        
 }

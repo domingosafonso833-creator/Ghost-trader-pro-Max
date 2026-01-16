@@ -1,6 +1,6 @@
 {
-  "name": "Ghost trader",
-  "description": "Advanced candlestick pattern analyzer that uses your camera to scan trading charts and provide real-time AI-powered buy/sell signals and market strategy.",
+  "name": "Ghost Trader PRO",
+  "description": "Analisador de padrões de candlestick com IA, mentoría por voz e projeção de níveis spectrais.",
   "requestFramePermissions": [
     "camera"
   ]
